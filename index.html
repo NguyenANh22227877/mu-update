@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tải Lục Địa Khởi Nguyên cho Android</title>
+<meta name="description" content="Tải file LDKN.apk để cài game trên Android.">
+<meta name="theme-color" content="#080b13">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;background:#080b13 url(nen.jpg) center top/cover no-repeat fixed;color:#eef1f8;
+ font:18px/1.5 system-ui,Roboto,"Segoe UI",Arial,sans-serif;display:grid;place-items:center;padding:24px 18px}
+main{width:100%;max-width:430px;text-align:center;background:rgba(8,11,19,.86);border:1px solid #8a6a32;border-radius:20px;padding:28px 22px}
+main>img{width:96px;height:96px;border-radius:20px}
+h1{font:700 27px/1.25 Cambria,Georgia,"Noto Serif",serif;color:#f7cb6a;margin:12px 0 4px}
+.mo{color:#aeb6c8;font-size:16px}
+.nut{display:block;width:100%;border:0;border-radius:14px;cursor:pointer;text-decoration:none;font:inherit;font-weight:700}
+#tai{background:#f0bd55;color:#1b1306;font-size:24px;padding:18px;margin:22px 0 10px}
+#tai:active,#chep:active{filter:brightness(.88)}
+.nut:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ol{text-align:left;padding-left:24px;margin-top:18px}
+li{margin:6px 0} b{color:#ffd56b}
+#ket{margin-top:18px;padding:16px;border:2px solid #ff5a3c;border-radius:14px;text-align:left}
+#ket p+p{margin-top:8px}
+#chep{background:#26304a;color:#fff;padding:13px;margin-top:12px}
+#mui{position:fixed;top:4px;right:calc(25vw - 14px);color:#ff5a3c;font-size:46px;line-height:1;text-shadow:0 0 8px #000}
+footer{margin-top:20px;color:#aeb6c8;font-size:14px}
+</style>
+</head>
+<body>
+<div id="mui" hidden aria-hidden="true">&#8593;</div>
+<main>
+ <img src="icon.png" alt="">
+ <h1>Lục Địa Khởi Nguyên</h1>
+ <p class="mo">Bản Android, file LDKN.apk, 14 MB</p>
+ <a class="nut" id="tai" href="https://github.com/NguyenANh22227877/mu-update/releases/download/android/LDKN.apk">TẢI GAME</a>
+ <div id="ket" role="status" hidden>
+  <p><b>Chưa thấy tải?</b> Ứng dụng bạn đang dùng chặn file cài game.</p>
+  <p>Bấm <b>dấu ···</b> ở góc trên bên phải, chọn mở bằng trình duyệt, rồi bấm <b>TẢI GAME</b> lần nữa.</p>
+  <p>Hoặc chép link, dán vào <b>Chrome</b>:</p>
+  <button class="nut" id="chep" type="button">Chép link</button>
+ </div>
+ <ol>
+  <li>Máy hỏi thì bấm <b>Vẫn tải xuống</b>.</li>
+  <li>Tải xong bấm <b>Mở</b>, bật <b>Cho phép từ nguồn này</b>, rồi bấm <b>Cài đặt</b>.</li>
+  <li>Đang cài bản 1.10 trở xuống thì gỡ app cũ trước. Nhân vật và đồ không mất.</li>
+ </ol>
+ <footer>18+. Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe.</footer>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var tai = $('tai'), apk = tai.href;
+  // Trình duyệt nằm trong Zalo, Messenger... chặn file .apk, nên nhờ Android mở thẳng link bằng Chrome.
+  var trongApp = /Android/i.test(navigator.userAgent) && /Zalo|FBAN|FBAV|FB_IAB|Instagram|; wv\)/i.test(navigator.userAgent);
+  if (!trongApp) return;
+
+  tai.addEventListener('click', function (e) {
+    e.preventDefault();
+    // Đi qua iframe: app không hiểu intent:// thì chỉ khung ẩn báo lỗi, trang này vẫn còn để hiện cách khác.
+    var f = document.createElement('iframe');
+    f.style.display = 'none';
+    f.src = 'intent://' + apk.replace('https://', '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    document.body.appendChild(f);
+    setTimeout(function () { $('ket').hidden = $('mui').hidden = false; }, 1500);
+  });
+
+  $('chep').addEventListener('click', function () {
+    var o = document.createElement('textarea');
+    o.value = apk; o.readOnly = true; o.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.appendChild(o); o.select(); o.setSelectionRange(0, apk.length);
+    var ok = document.execCommand('copy');
+    o.remove();
+    this.textContent = ok ? 'Đã chép. Mở Chrome rồi dán vào' : apk;
+  });
+})();
+</script>
+</body>
+</html>
